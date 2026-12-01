@@ -5,7 +5,7 @@ import java.util.Objects;
 
 public class Task {
     public static void main(String[] args) {
-        
+
     }
 
 
@@ -73,12 +73,20 @@ abstract class MovingObject implements Comparable<MovingObject> {
 
     public abstract double calculateSpeed();
 
+    public String getRoadAdvice() {
+        return switch (roadType) {
+            case HIGHWAY -> "Можете ехать быстро, но следите за камерами";
+            case CITY -> "Соблюдайте скоростной режим, следите за пешеходами";
+            case OFFROAD -> "Будьте осторожны, сбавьте скорость";
+        };
+    }
+
     public int compareTo(MovingObject other) {
         return Double.compare(other.calculateSpeed(), this.calculateSpeed());
     }
 
     public String getInfo() {
-        return "Объект: " + name + ", Расстояние: " + distance + " м, Время: " + time + " с";
+        return "Объект: " + name + ", Тип дороги: " + roadType.getDescription();
     }
 
     public String toString() {
