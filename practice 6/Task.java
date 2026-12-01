@@ -5,32 +5,7 @@ import java.util.Objects;
 
 public class Task {
     public static void main(String[] args) {
-        List<MovingObject> objects = new ArrayList<>();
-
-        objects.add(new Car("BMW X5", 5000, 120, "BMW", 10.0));
-        objects.add(new Bicycle("Горный велосипед", 2000, 300, "Горный"));
-        objects.add(new Car("Toyota Camry", 3000, 90, "Toyota", 8.5));
-        objects.add(new Bicycle("Шоссейный велосипед", 5000, 600, "Шоссейный"));
-
-        printObjects(objects);
-        Collections.sort(objects);
-        printObjects(objects);
-
-        Car car1 = new Car("BMW X5", 5000, 120, "BMW", 10.0);
-        Car car2 = new Car("BMW X5", 5000, 120, "BMW", 10.0);
-        Car car3 = new Car("Audi A4", 5000, 120, "Audi", 9.0);
-
-        System.out.println(car1.equals(car2));
-        System.out.println(car1.equals(car3));
-        System.out.println(car1.hashCode());
-        System.out.println(car2.hashCode());
-        System.out.println(car3.hashCode());
-
-        try {
-            Car badCar = new Car("", -100, 0, "Audi", 7.0);
-        } catch (IllegalArgumentException e) {
-            System.out.println("Ошибка при создании: " + e.getMessage());
-        }
+        
     }
 
 
