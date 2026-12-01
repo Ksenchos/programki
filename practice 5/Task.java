@@ -45,8 +45,8 @@ public class Task {
 
 abstract class MovingObject implements Comparable<MovingObject> {
     private String name;
-    private double distance; // в метрах
-    private double time;     // в секундах
+    private double distance;
+    private double time;
 
     public MovingObject(String name, double distance, double time) {
         if (name == null || name.trim().isEmpty()) {
