@@ -1,81 +1,178 @@
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
+import java.util.Objects;
 
 public class Task {
     public static void main(String[] args) {
-        List<Gadget> gadgets = new ArrayList<>();
+        List<MovingObject> objects = new ArrayList<>();
 
-        gadgets.add(new Smartphone("iPhone 15", 56000, 256));
-        gadgets.add(new Laptop("MacBook Air", 120000, 16));
-        gadgets.add(new Smartphone("Samsung Galaxy", 70000, 128));
-        gadgets.add(new Laptop("Asus ZenBook", 95000, 32));
+        objects.add(new Car("BMW X5", 5000, 120, "BMW", 10.0));
+        objects.add(new Bicycle("Горный велосипед", 2000, 300, "Горный"));
+        objects.add(new Car("Toyota Camry", 3000, 90, "Toyota", 8.5));
+        objects.add(new Bicycle("Шоссейный велосипед", 5000, 600, "Шоссейный"));
 
-        printGadgets(gadgets);
-        Collections.sort(gadgets);
-        printGadgets(gadgets);
+        printObjects(objects);
+        Collections.sort(objects);
+        printObjects(objects);
+
+        Car car1 = new Car("BMW X5", 5000, 120, "BMW", 10.0);
+        Car car2 = new Car("BMW X5", 5000, 120, "BMW", 10.0);
+        Car car3 = new Car("Audi A4", 5000, 120, "Audi", 9.0);
+
+        System.out.println(car1.equals(car2));
+        System.out.println(car1.equals(car3));
+        System.out.println(car1.hashCode());
+        System.out.println(car2.hashCode());
+        System.out.println(car3.hashCode());
+
+        try {
+            Car badCar = new Car("", -100, 0, "Audi", 7.0);
+        } catch (IllegalArgumentException e) {
+            System.out.println("Ошибка при создании: " + e.getMessage());
+        }
     }
 
-    private static void printGadgets(List<Gadget> list) {
-        for (Gadget g: list) {
-            System.out.println(g);
+    
+    private static void printObjects(List<MovingObject> list) {
+        for (MovingObject obj : list) {
+            System.out.println(obj);
+            System.out.println("Скорость: " + obj.calculateSpeed() + " м/с\n");
         }
     }
 }
 
 
-abstract class Gadget implements Comparable<Gadget> {
+abstract class MovingObject implements Comparable<MovingObject> {
     private String name;
-    private double price;
+    private double distance; // в метрах
+    private double time;     // в секундах
 
-    public Gadget(String name, double price) {
+    public MovingObject(String name, double distance, double time) {
+        if (name == null || name.trim().isEmpty()) {
+            throw new IllegalArgumentException("Название не может быть пустым");
+        }
+        if (distance < 0) {
+            throw new IllegalArgumentException("Расстояние не может быть отрицательным");
+        }
+        if (time <= 0) {
+            throw new IllegalArgumentException("Время должно быть больше нуля");
+        }
+
         this.name = name;
-        this.price = price;
+        this.distance = distance;
+        this.time = time;
     }
 
-    public abstract int getWarrantyMonths();
+    public double getDistance() { return distance; }
+    public double getTime() { return time; }
 
-    public int compareTo(Gadget other) {
-        return Double.compare(this.price, other.price);
+    public abstract double calculateSpeed();
+
+    public int compareTo(MovingObject other) {
+        return Double.compare(other.calculateSpeed(), this.calculateSpeed());
+    }
+
+    public String getInfo() {
+        return "Объект: " + name + ", Расстояние: " + distance + " м, Время: " + time + " с";
     }
 
     public String toString() {
-        return name + " | Цена: " + price + " руб. | Гарантия: " + getWarrantyMonths() + " мес.";
+        return "MovingObject{name=" + name + ", distance=" + distance + ", time=" + time + "}";
+    }
+
+    public boolean equals(Object o) {
+        if (this == o) return true;
+        if (o == null || getClass() != o.getClass()) return false;
+        MovingObject that = (MovingObject) o;
+        return Double.compare(that.distance, distance) == 0 && Double.compare(that.time, time) == 0 && Objects.equals(name, that.name);
+    }
+
+    public int hashCode() {
+        return Objects.hash(name, distance, time);
     }
 }
 
 
-class Smartphone extends Gadget {
-    private int memoryGB;
+class Car extends MovingObject {
+    private String brand;
+    private double fuelConsumption;
 
-    public Smartphone(String name, double price, int memoryGB) {
-        super(name, price);
-        this.memoryGB = memoryGB;
+    public Car(String name, double distance, double time, String brand, double fuelConsumption) {
+        super(name, distance, time);
+        if (brand == null || brand.trim().isEmpty()) {
+            throw new IllegalArgumentException("Марка автомобиля не может быть пустой");
+        }
+        if (fuelConsumption < 0) {
+            throw new IllegalArgumentException("Расход топлива не может быть отрицательным");
+        }
+
+        this.brand = brand;
+        this.fuelConsumption = fuelConsumption;
     }
 
-    public int getWarrantyMonths() {
-        return 12;
+    public double calculateSpeed() {
+        double baseSpeed = getDistance() / getTime();
+        double efficiencyCoefficient = 1.05;
+        return Math.round((baseSpeed * efficiencyCoefficient) * 100.0) / 100.0;
+    }
+
+    public String getInfo() {
+        return super.getInfo() + ", Марка: " + brand + ", Расход: " + fuelConsumption + " л/100км";
     }
 
     public String toString() {
-        return super.toString() + "[Смартфон, Память: " + memoryGB + " ГБ]";
+        return super.toString() + ", Car{brand='" + brand + "', fuelConsumption=" + fuelConsumption + "}";
+    }
+
+    public boolean equals(Object o) {
+        if (!super.equals(o)) return false;
+        if (this == o) return true;
+        if (o == null || getClass() != o.getClass()) return false;
+        Car car = (Car) o;
+        return Double.compare(car.fuelConsumption, fuelConsumption) == 0 && Objects.equals(brand, car.brand);
+    }
+
+    public int hashCode() {
+        return Objects.hash(super.hashCode(), brand, fuelConsumption);
     }
 }
 
+class Bicycle extends MovingObject {
+    private String type;
 
-class Laptop extends Gadget {
-    private int ramGB;
+    public Bicycle(String name, double distance, double time, String type) {
+        super(name, distance, time);
+        if (type == null || type.trim().isEmpty()) {
+            throw new IllegalArgumentException("Тип велосипеда не может быть пустым");
+        }
 
-    public Laptop(String name, double price, int ramGB) {
-        super(name, price);
-        this.ramGB = ramGB;
+        this.type = type;
     }
 
-    public int getWarrantyMonths() {
-        return 24;
+    public double calculateSpeed() {
+        double baseSpeed = getDistance() / getTime();
+        double efficiencyCoefficient = 1.0;
+        return Math.round((baseSpeed * efficiencyCoefficient) * 100.0) / 100.0;
+    }
+
+    public String getInfo() {
+        return super.getInfo() + ", Тип велосипеда: " + type;
     }
 
     public String toString() {
-        return super.toString() + " [Ноутбук, ОЗУ: " + ramGB + " ГБ]";
+        return super.toString() + ", Bicycle{type=" + type + "}";
+    }
+
+    public boolean equals(Object o) {
+        if (!super.equals(o)) return false;
+        if (this == o) return true;
+        if (o == null || getClass() != o.getClass()) return false;
+        Bicycle bicycle = (Bicycle) o;
+        return Objects.equals(type, bicycle.type);
+    }
+
+    public int hashCode() {
+        return Objects.hash(super.hashCode(), type);
     }
 }
