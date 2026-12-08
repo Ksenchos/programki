@@ -1,6 +1,6 @@
 import java.util.Objects;
 
-public class Task2 {
+public class Task {
     public static void main(String[] args) {
         Developer dev = new Developer("Иванов Иван Иванович", 150000, 2020, "Высшее", "Java");
         Teacher teach = new Teacher("Петров Петр Петрович", 80000, 2015, "Высшее", "Программирование");
@@ -84,8 +84,6 @@ class Developer extends Employer {
 
     public boolean equals(Object o) {
         if (!super.equals(o)) return false;
-        if (this == o) return true;
-        if (o == null || getClass() != o.getClass()) return false;
         Developer developer = (Developer) o;
         return Objects.equals(programmingLanguage, developer.programmingLanguage);
     }
@@ -114,8 +112,6 @@ class Teacher extends Employer {
 
     public boolean equals(Object o) {
         if (!super.equals(o)) return false;
-        if (this == o) return true;
-        if (o == null || getClass() != o.getClass()) return false;
         Teacher teacher = (Teacher) o;
         return Objects.equals(subject, teacher.subject);
     }
@@ -141,11 +137,9 @@ class Manager extends Employer {
     public String toString() {
         return super.toString() + ", Manager{department='" + department + "'}";
     }
-    
+
     public boolean equals(Object o) {
         if (!super.equals(o)) return false;
-        if (this == o) return true;
-        if (o == null || getClass() != o.getClass()) return false;
         Manager manager = (Manager) o;
         return Objects.equals(department, manager.department);
     }
