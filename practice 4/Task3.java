@@ -1,6 +1,6 @@
 import java.util.Objects;
 
-public class Task {
+public class Task3 {
     public static void main(String[] args) {
         MovingObject someObject = new Car("Объект 1", 1500, 60, "Toyota", 8.5);
         System.out.println(someObject.getInfo());
