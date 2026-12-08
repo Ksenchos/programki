@@ -5,15 +5,38 @@ import java.util.Objects;
 
 public class Task {
     public static void main(String[] args) {
+        MovingObject car1 = new Car("BMW X5", 500, 10, "BMW", 10.0, RoadType.HIGHWAY, new Route("Москва", "Тверь", 170));
+        MovingObject bike1 = new Bicycle("Горный велосипед", 50, 5, "Горный", RoadType.OFFROAD, new Route("Парк Горького", "ВДНХ", 15));
+        MovingObject car2 = new Car("Toyota Camry", 300, 15, "Toyota", 8.5, RoadType.CITY, new Route("Центр", "Спальный район", 25));
+        MovingObject bike2 = new Bicycle("Шоссейный велосипед", 100, 4, "Шоссейный", RoadType.HIGHWAY, new Route("Москва", "Подольск", 40));
 
-    }
+        List<MovingObject> vehicles = new ArrayList<>();
+        vehicles.add(car1);
+        vehicles.add(bike1);
+        vehicles.add(car2);
+        vehicles.add(bike2);
 
-
-    private static void printObjects(List<MovingObject> list) {
-        for (MovingObject obj : list) {
-            System.out.println(obj);
-            System.out.println("Скорость: " + obj.calculateSpeed() + " м/с\n");
+        for (MovingObject v: vehicles) {
+            System.out.println(v.getInfo());
+            System.out.println("Скорость: " + v.calculateSpeed() + " м/с");
+            System.out.println("Совет: " + v.getRoadAdvice());
+            System.out.println("Маршрут: " + v.getRoute() + "\n");
         }
+
+        Collections.sort(vehicles);
+        for (MovingObject v: vehicles) {
+            System.out.println(v.getName() + " , Скорость: " + v.calculateSpeed() + "м/с");
+        }
+
+        List<Route> routes = new ArrayList<>();
+        routes.add(new Route("Москва", "Тверь", 170));
+        routes.add(new Route("Парк Горького", "ВДНХ", 15));
+        routes.add(new Route("Центр", "Спальный район", 25));
+        routes.add(new Route("Москва", "Подольск", 40));
+
+        System.out.println("\nДо сортировки: " + routes);
+        Collections.sort(routes);
+        System.out.println("После сортировки: " + routes);
     }
 }
 
@@ -51,10 +74,10 @@ abstract class MovingObject implements Comparable<MovingObject> {
     private String name;
     private double distance;
     private double time;
-    private String roadType;
+    private RoadType roadType;
     private Route route;
 
-    public MovingObject(String name, double distance, double time) {
+    public MovingObject(String name, double distance, double time, RoadType roadType, Route route) {
         if (name == null || name.trim().isEmpty()) { throw new IllegalArgumentException("Название не может быть пустым"); }
         if (distance < 0) { throw new IllegalArgumentException("Расстояние не может быть отрицательным"); }
         if (time <= 0) { throw new IllegalArgumentException("Время должно быть больше нуля"); }
@@ -68,8 +91,11 @@ abstract class MovingObject implements Comparable<MovingObject> {
         this.route = route;
     }
 
+    public String getName() { return name; }
     public double getDistance() { return distance; }
     public double getTime() { return time; }
+    public RoadType getRoadType() { return roadType; }
+    public Route getRoute() { return route; }
 
     public abstract double calculateSpeed();
 
@@ -97,7 +123,7 @@ abstract class MovingObject implements Comparable<MovingObject> {
         if (this == o) return true;
         if (o == null || getClass() != o.getClass()) return false;
         MovingObject that = (MovingObject) o;
-        return Double.compare(that.distance, distance) == 0 && Double.compare(that.time, time) == 0 && Objects.equals(name, that.name);
+        return Double.compare(that.distance, distance) == 0 && Double.compare(that.time, time) == 0 && Objects.equals(name, that.name) && roadType == that.roadType && Objects.equals(route, that.route);
     }
 
     public int hashCode() {
@@ -110,14 +136,10 @@ class Car extends MovingObject {
     private String brand;
     private double fuelConsumption;
 
-    public Car(String name, double distance, double time, String brand, double fuelConsumption) {
-        super(name, distance, time);
-        if (brand == null || brand.trim().isEmpty()) {
-            throw new IllegalArgumentException("Марка автомобиля не может быть пустой");
-        }
-        if (fuelConsumption < 0) {
-            throw new IllegalArgumentException("Расход топлива не может быть отрицательным");
-        }
+    public Car(String name, double distance, double time, String brand, double fuelConsumption, RoadType roadType, Route route) {
+        super(name, distance, time, roadType, route);
+        if (brand == null || brand.trim().isEmpty()) { throw new IllegalArgumentException("Марка автомобиля не может быть пустой"); }
+        if (fuelConsumption < 0) { throw new IllegalArgumentException("Расход топлива не может быть отрицательным"); }
 
         this.brand = brand;
         this.fuelConsumption = fuelConsumption;
@@ -125,22 +147,15 @@ class Car extends MovingObject {
 
     public double calculateSpeed() {
         double baseSpeed = getDistance() / getTime();
-        double efficiencyCoefficient = 1.05;
-        return Math.round((baseSpeed * efficiencyCoefficient) * 100.0) / 100.0;
-    }
-
-    public String getInfo() {
-        return super.getInfo() + ", Марка: " + brand + ", Расход: " + fuelConsumption + " л/100км";
+        return Math.round((baseSpeed * getRoadType().getSpeedMultiplier() * 1.05) * 100.0) / 100.0;
     }
 
     public String toString() {
-        return super.toString() + ", Car{brand='" + brand + "', fuelConsumption=" + fuelConsumption + "}";
+        return super.toString() + ", Car{brand=" + brand + ", fuelConsumption=" + fuelConsumption + "}";
     }
 
     public boolean equals(Object o) {
         if (!super.equals(o)) return false;
-        if (this == o) return true;
-        if (o == null || getClass() != o.getClass()) return false;
         Car car = (Car) o;
         return Double.compare(car.fuelConsumption, fuelConsumption) == 0 && Objects.equals(brand, car.brand);
     }
@@ -153,23 +168,16 @@ class Car extends MovingObject {
 class Bicycle extends MovingObject {
     private String type;
 
-    public Bicycle(String name, double distance, double time, String type) {
-        super(name, distance, time);
-        if (type == null || type.trim().isEmpty()) {
-            throw new IllegalArgumentException("Тип велосипеда не может быть пустым");
-        }
+    public Bicycle(String name, double distance, double time, String type, RoadType roadType, Route route) {
+        super(name, distance, time, roadType, route);
+        if (type == null || type.trim().isEmpty()) { throw new IllegalArgumentException("Тип велосипеда не может быть пустым"); }
 
         this.type = type;
     }
 
     public double calculateSpeed() {
         double baseSpeed = getDistance() / getTime();
-        double efficiencyCoefficient = 1.0;
-        return Math.round((baseSpeed * efficiencyCoefficient) * 100.0) / 100.0;
-    }
-
-    public String getInfo() {
-        return super.getInfo() + ", Тип велосипеда: " + type;
+        return Math.round((baseSpeed * getRoadType().getSpeedMultiplier()) * 100.0) / 100.0;
     }
 
     public String toString() {
@@ -178,8 +186,6 @@ class Bicycle extends MovingObject {
 
     public boolean equals(Object o) {
         if (!super.equals(o)) return false;
-        if (this == o) return true;
-        if (o == null || getClass() != o.getClass()) return false;
         Bicycle bicycle = (Bicycle) o;
         return Objects.equals(type, bicycle.type);
     }
