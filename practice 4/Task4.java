@@ -1,6 +1,6 @@
 import java.util.Objects;
 
-public class Task {
+public class Task4 {
     public static void main(String[] args) {
         Employer[] staff = {
                 new Developer("Иванов Иван Иванович", 150000, 2020, "Высшее", "Java"),
