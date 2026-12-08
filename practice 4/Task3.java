@@ -6,14 +6,6 @@ public class Task3 {
         System.out.println(someObject.getInfo());
         System.out.println("Скорость: " + someObject.calculateSpeed() + "м/с");
 
-        Car car1 = new Car("Автомобиль 1", 5000, 120, "import java.util.Objects;
-
-public class Task {
-    public static void main(String[] args) {
-        MovingObject someObject = new Car("Объект 1", 1500, 60, "Toyota", 8.5);
-        System.out.println(someObject.getInfo());
-        System.out.println("Скорость: " + someObject.calculateSpeed() + "м/с");
-
         Car car1 = new Car("Автомобиль 1", 5000, 120, "BMW", 10.0);
         Car car2 = new Car("Автомобиль 1", 5000, 120, "BMW", 10.0);
         Bicycle bike = new Bicycle("Велосипед 1", 2000, 300, "Горный");
