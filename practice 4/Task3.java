@@ -1,6 +1,6 @@
 import java.util.Objects;
 
-public class Task3 {
+public class Task {
     public static void main(String[] args) {
         MovingObject someObject = new Car("Объект 1", 1500, 60, "Toyota", 8.5);
         System.out.println(someObject.getInfo());
@@ -14,21 +14,20 @@ public class Task3 {
         for (MovingObject obj: objects) {
             System.out.println(obj.getInfo());
             System.out.println("Скорость: " + obj.calculateSpeed() + "м/с\n");
+        }
+        
+        System.out.println(car1);
+        System.out.println(bike);
+        System.out.println(car1.equals(car2));
+        System.out.println(car1.equals(bike));
+        System.out.println(car1.hashCode());
+        System.out.println(car2.hashCode());
+        System.out.println(bike.hashCode());
 
-            System.out.println(car1);
-            System.out.println(bike);
-
-            System.out.println(car1.equals(car2));
-            System.out.println(car1.equals(bike));
-            System.out.println(car1.hashCode());
-            System.out.println(car2.hashCode());
-            System.out.println(bike.hashCode());
-
-            try {
-                Car badCar = new Car("", -100, 0, "Audi", 7.0);
-            } catch (IllegalArgumentException e) {
-                System.out.println("Ошибка при создании: " + e.getMessage());
-            }
+        try {
+            Car badCar = new Car("", -100, 0, "Audi", 7.0);
+        } catch (IllegalArgumentException e) {
+            System.out.println("Ошибка при создании: " + e.getMessage());
         }
     }
 }
