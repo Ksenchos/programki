@@ -91,8 +91,6 @@ class Developer extends Employer {
 
     public boolean equals(Object o) {
         if (!super.equals(o)) return false;
-        if (this == o) return true;
-        if (o == null || getClass() != o.getClass()) return false;
         Developer developer = (Developer) o;
         return Objects.equals(programmingLanguage, developer.programmingLanguage);
     }
@@ -121,8 +119,6 @@ class Teacher extends Employer {
 
     public boolean equals(Object o) {
         if (!super.equals(o)) return false;
-        if (this == o) return true;
-        if (o == null || getClass() != o.getClass()) return false;
         Teacher teacher = (Teacher) o;
         return Objects.equals(subject, teacher.subject);
     }
@@ -151,8 +147,6 @@ class Manager extends Employer {
 
     public boolean equals(Object o) {
         if (!super.equals(o)) return false;
-        if (this == o) return true;
-        if (o == null || getClass() != o.getClass()) return false;
         Manager manager = (Manager) o;
         return Objects.equals(department, manager.department);
     }
