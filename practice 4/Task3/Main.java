@@ -5,7 +5,7 @@ import java.util.InputMismatchException;
 
 public class Main {
     static Scanner scanner = new Scanner(System.in);
-
+    
     public static void main(String[] args) {
         boolean isRunning = true;
 
@@ -24,6 +24,9 @@ public class Main {
                     showDeveloperInfo();
                     break;
                 case 4:
+                    demonstrateOOP();
+                    break;
+                case 5:
                     System.out.println("Программа завершена");
                     isRunning = false;
                     break;
@@ -38,7 +41,8 @@ public class Main {
         System.out.println("1. Расчёт скорости");
         System.out.println("2. Информация о программе");
         System.out.println("3. Информация о разработчике");
-        System.out.println("4. Выход");
+        System.out.println("4. Демонстрация ООП");
+        System.out.println("5. Выход");
         System.out.print("Введите номер: ");
     }
 
@@ -46,13 +50,13 @@ public class Main {
         while (true) {
             try {
                 int choice = scanner.nextInt();
-                if (choice >= 1 && choice <= 4) {
+                if (choice >= 1 && choice <= 5) {
                     return choice;
                 } else {
-                    System.out.print("Введите число от 1 до 4: ");
+                    System.out.print("Введите число от 1 до 5: ");
                 }
             } catch (InputMismatchException e) {
-                System.out.print("Ошибка! Введите число от 1 до 4: ");
+                System.out.print("Ошибка! Введите число от 1 до 5: ");
                 scanner.nextLine();
             }
         }
@@ -101,6 +105,36 @@ public class Main {
         }
     }
 
+    static void demonstrateOOP() {
+        MovingObject someObject = new Car("Объект 1", 1500, 60, "Toyota", 8.5);
+        System.out.println(someObject.getInfo());
+        System.out.println("Скорость: " + someObject.calculateSpeed() + "м/с");
+
+        Car car1 = new Car("Автомобиль 1", 5000, 120, "BMW", 10.0);
+        Car car2 = new Car("Автомобиль 1", 5000, 120, "BMW", 10.0);
+        Bicycle bike = new Bicycle("Велосипед 1", 2000, 300, "Горный");
+
+        MovingObject[] objects = {car1, car2, bike};
+        for (MovingObject obj: objects) {
+            System.out.println(obj.getInfo());
+            System.out.println("Скорость: " + obj.calculateSpeed() + "м/с\n");
+        }
+
+        System.out.println(car1);
+        System.out.println(bike);
+        System.out.println(car1.equals(car2));
+        System.out.println(car1.equals(bike));
+        System.out.println(car1.hashCode());
+        System.out.println(car2.hashCode());
+        System.out.println(bike.hashCode());
+
+        try {
+            Car badCar = new Car("", -100, 0, "Audi", 7.0);
+        } catch (IllegalArgumentException e) {
+            System.out.println("Ошибка при создании: " + e.getMessage());
+        }
+    }
+
     static void showProgramInfo() {
         System.out.println("\nО программе");
         System.out.println("Программа вычисляет скорость движения объекта");
@@ -114,22 +148,22 @@ public class Main {
         System.out.println("Группа: РИ-250931");
     }
 
-static int getValidObjectType() {
-    while (true) {
-        try {
-            int type = scanner.nextInt();
-            if (type == 1 || type == 2) {
-                return type;
-            } else {
-                System.out.print("Введите 1 (Автомобиль) или 2 (Велосипед): ");
+    static int getValidObjectType() {
+        while (true) {
+            try {
+                int type = scanner.nextInt();
+                if (type == 1 || type == 2) {
+                    return type;
+                } else {
+                    System.out.print("Введите 1 (Автомобиль) или 2 (Велосипед): ");
+                }
+            } catch (InputMismatchException e) {
+                System.out.print("Ошибка! Введите 1 или 2: ");
+                scanner.nextLine();
             }
-        } catch (InputMismatchException e) {
-            System.out.print("Ошибка! Введите 1 или 2: ");
-            scanner.nextLine();
         }
     }
-}
-    
+
     static double getValidDouble(String prompt, boolean strictlyPositive) {
         while (true) {
             System.out.print(prompt);
