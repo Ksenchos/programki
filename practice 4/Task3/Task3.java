@@ -5,7 +5,7 @@ import java.util.List;
 import java.util.Scanner;
 import java.util.InputMismatchException;
 
-public class Task {
+public class Task3 {
     static Scanner scanner = new Scanner(System.in);
 
     public static void main(String[] args) {
