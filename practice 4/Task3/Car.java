@@ -1,3 +1,5 @@
+import java.util.Objects;
+
 class Car extends MovingObject {
     private String brand;
     private double fuelConsumption;
