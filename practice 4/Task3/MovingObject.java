@@ -1,3 +1,5 @@
+import java.util.Objects;
+
 class MovingObject {
     private String name;
     private double distance;
