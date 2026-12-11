@@ -1,3 +1,5 @@
+import java.util.Objects;
+
 class Bicycle extends MovingObject {
     private String type;
 
