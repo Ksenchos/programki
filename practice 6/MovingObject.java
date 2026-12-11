@@ -1,3 +1,5 @@
+import java.util.Objects;
+
 abstract class MovingObject implements Comparable<MovingObject> {
     private String name;
     private double distance;
