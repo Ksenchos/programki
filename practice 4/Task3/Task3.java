@@ -3,10 +3,10 @@
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Scanner;
-import java.util.Objects;
 import java.util.InputMismatchException;
+import java.util.Objects;
 
-public class Task3 {
+public class Task {
     static Scanner scanner = new Scanner(System.in);
 
     public static void main(String[] args) {
@@ -155,6 +155,7 @@ public class Task3 {
         while (true) {
             try {
                 int type = scanner.nextInt();
+                scanner.nextLine();
                 if (type == 1 || type == 2) {
                     return type;
                 } else {
@@ -172,6 +173,7 @@ public class Task3 {
             System.out.print(prompt);
             try {
                 double value = scanner.nextDouble();
+                scanner.nextLine();
                 if (strictlyPositive && value <= 0) {
                     System.out.println("Ошибка! Число должно быть строго больше нуля.");
                 } else if (!strictlyPositive && value < 0) {
@@ -190,6 +192,7 @@ public class Task3 {
         while (true) {
             try {
                 int value = scanner.nextInt();
+                scanner.nextLine();
                 if (value > 0) {
                     return value;
                 } else {
