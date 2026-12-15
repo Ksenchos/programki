@@ -14,24 +14,15 @@ public class Main {
             int choice = getValidMenuChoice();
 
             switch (choice) {
-                case 1:
-                    calculateSpeed();
-                    break;
-                case 2:
-                    showProgramInfo();
-                    break;
-                case 3:
-                    showDeveloperInfo();
-                    break;
-                case 4:
-                    demonstrateOOP();
-                    break;
-                case 5:
+                case 1 -> calculateSpeed();
+                case 2 -> showProgramInfo();
+                case 3 -> showDeveloperInfo();
+                case 4 -> demonstrateOOP();
+                case 5 -> {
                     System.out.println("Программа завершена");
                     isRunning = false;
-                    break;
-                default:
-                    System.out.println("Неверный пункт меню. Попробуйте снова.");
+                }
+                default -> System.out.println("Неверный пункт меню. Попробуйте снова.");
             }
         }
     }
